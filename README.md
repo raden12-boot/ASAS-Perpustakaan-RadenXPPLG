@@ -174,7 +174,7 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 
 3. Jika buku ditemukan dan berstatus **`Dipinjam`**, statusnya kembali menjadi **`Tersedia`**.
 
-![Screenshot Kembalikan Buku](kodeC-MenuEnam.pngg)
+![Screenshot Kembalikan Buku](kodeC-MenuEnam.png)
 
 ### H. Keluar Program (`Menu 0`)
 
