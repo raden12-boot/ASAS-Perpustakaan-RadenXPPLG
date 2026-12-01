@@ -1,0 +1,56 @@
+Algoritma Aplikasi Perpus 21
+1. Struktur Data & Inisialisasi
+Definisikan struktur data Buku yang memuat atribut id, judul, penulis, dan status (bernilai "Tersedia" atau "Dipinjam").
+Tetapkan kapasitas maksimum penyimpanan data buku MA_BUKU, sediakan array daftarBuku bertipe Buku, dan inisialisasi penghitung jumlahBuku = 0.
+
+2. Algoritma Pencarian Indeks Buku (cariIndeksBuku)
+Proses idTarget yang dicari.
+Lakukan penelusuran indeks i dari 0 hingga jumlahBuku - 1.
+Jika daftarBuku[i].id sama dengan idTarget, kembalikan nilai indeks i dan hentikan pencarian.
+Jika hingga akhir perulangan tidak ada yang cocok, kembalikan nilai -1.
+
+3. Algoritma Tambah Data Buku (tambahBuku)
+Periksa apakah jumlahBuku >= MAX_BUKU. Jika ya, tampilkan pesan bahwa kapasitas penuh lalu hentikan proses.
+Baca masukan idBaru, judulBaru, dan penulisBaru dari pengguna.
+Simpan data tersebut ke elemen daftarBuku[jumlahBuku], lalu tetapkan nilai awal status = "Tersedia".
+Tambahkan nilai jumlahBuku sebanyak 1 dan tampilkan konfirmasi bahwa buku berhasil ditambahkan.
+
+4. Algoritma Edit Data Buku (editBuku)
+Periksa apakah jumlahBuku == 0. Jika kosong, tampilkan pesan data belum tersedia lalu hentikan proses.
+Baca idCari lalu panggil cariIndeksBuku(idCari) untuk memperoleh indeks.
+Jika indeks == -1, tampilkan pesan ID tidak ditemukan lalu hentikan proses.
+Jika ditemukan, baca judulBaru dan penulisBaru, perbarui field judul dan penulis pada daftarBuku[indeks] tanpa mengubah status, lalu tampilkan konfirmasi pembaruan.
+
+5. Algoritma Hapus Data Buku (hapusBuku)
+Periksa apakah jumlahBuku == 0. Jika kosong, tampilkan pesan data belum tersedia lalu hentikan proses.
+Baca idCari lalu panggil cariIndeksBuku(idCari) untuk memperoleh indeks.
+Jika indeks == -1, tampilkan pesan ID tidak ditemukan lalu hentikan proses.
+Periksa daftarBuku[indeks].status. Jika bernilai "Dipinjam", tampilkan peringatan bahwa buku sedang dipinjam sehingga tidak boleh dihapus, lalu batalkan penghapusan.
+Jika statusnya "Tersedia", geser elemen array mulai dari i = indeks sampai jumlahBuku - 2 dengan daftarBuku[i] = daftarBuku[i + 1].
+Kurangi jumlahBuku sebanyak 1 dan tampilkan konfirmasi bahwa data buku berhasil dihapus.
+
+6. Algoritma Lihat Daftar Buku (lihatDaftarBuku)
+Periksa apakah jumlahBuku == 0. Jika kosong, tampilkan pesan bahwa data buku masih kosong lalu hentikan proses.
+Tampilkan header daftar buku.
+Lakukan perulangan i dari 0 hingga jumlahBuku - 1 untuk menampilkan id, judul, penulis, dan status tiap buku.
+
+7. Algoritma Pinjam Buku (pinjamBuku)
+Periksa apakah jumlahBuku == 0. Jika kosong, tampilkan pesan data belum tersedia lalu hentikan proses.
+Baca idCari lalu panggil cariIndeksBuku(idCari) untuk memperoleh indeks.
+Jika indeks == -1, tampilkan pesan ID tidak ditemukan lalu hentikan proses.
+Periksa daftarBuku[indeks].status. Jika sudah "Dipinjam", tampilkan pesan bahwa buku sedang dipinjam dan tidak bisa dipinjam lagi.
+Jika berstatus "Tersedia", ubah daftarBuku[indeks].status = "Dipinjam" lalu tampilkan konfirmasi peminjaman.
+
+8. Algoritma Kembalikan Buku (kembalikanBuku)
+Periksa apakah jumlahBuku == 0. Jika kosong, tampilkan pesan data belum tersedia lalu hentikan proses.
+Baca idCari lalu panggil cariIndeksBuku(idCari) untuk memperoleh indeks.
+Jika indeks == -1, tampilkan pesan ID tidak ditemukan lalu hentikan proses.
+Periksa daftarBuku[indeks].status. Jika bernilai "Tersedia", tampilkan pesan bahwa buku tidak sedang dipinjam.
+Jika berstatus "Dipinjam", ubah daftarBuku[indeks].status = "Tersedia" lalu tampilkan konfirmasi pengembalian.
+
+9. Algoritma Program Utama (main)
+Mulai program dan siapkan variabel pilihan.
+Ulangi langkah berikut selama pilihan != 0:
+Tampilkan menu utama (1 Tambah, 2 Edit, 3 Hapus, 4 Lihat, 5 Pinjam, 6 Kembalikan, 0 Keluar) dan baca pilihan.
+Jalankan modul sesuai nilai pilihan (1–6), tampilkan pesan keluar jika pilihan == 0, atau tampilkan pesan pilihan tidak valid jika di luar rentang tersebut.
+Akhiri program setelah keluar dari perulangan.
