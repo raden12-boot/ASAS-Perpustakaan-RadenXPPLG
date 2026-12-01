@@ -17,7 +17,7 @@ Aplikasi **Perpus 21** dirancang untuk mempermudah petugas maupun anggota perpus
 
 ### Fitur Utama:
 
-* **Tambah Data Buku (Menu 1):** Menyimpan data buku baru (ID Buku, Judul, Penulis) dengan kapasitas rak hingga 10 buku dan status awal otomatis **`Tersedia`**.
+* **Tambah Data Buku (Menu 1):** Menyimpan data buku baru (ID Buku, Judul, Penulis) dengan kapasitas rak hingga 100 buku dan status awal otomatis **`Tersedia`**.
 
 * **Edit Data Buku (Menu 2):** Memperbarui informasi judul dan penulis buku berdasarkan ID Buku tanpa mengubah status peminjamannya.
 
@@ -38,8 +38,6 @@ Aplikasi **Perpus 21** dirancang untuk mempermudah petugas maupun anggota perpus
 Diagram berikut menggambarkan interaksi antara aktor (**Pengguna**) dengan seluruh fitur serta kondisi validasi (`<<include>>` dan `<<extend>>`) di dalam sistem **Perpus 21**:
 
 ![Use Case Diagram Perpus 21](assets/use-case-diagram.png)
-
-> *Catatan: Sesuaikan nama file gambar di atas (misalnya `assets/use-case-diagram.png`) dengan lokasi file hasil ekspor diagram draw.io di repositori GitHub kamu.*
 
 ### Ringkasan Aktor & Relasi:
 
@@ -85,10 +83,8 @@ Berikut adalah rancangan antarmuka (*mockup*) untuk setiap tampilan layar aplika
 2. **Compile file source code C:**
 
    ```bash
-   gcc main.c -o perpus21
+   gcc SourceCode.c -o perpus21
    ```
-
-   *(Ganti `main.c` sesuai dengan nama file `.c` kamu).*
 
 3. **Jalankan program:**
 
@@ -118,11 +114,11 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 
 1. Pilih menu **`1`** pada menu utama.
 
-2. Masukkan **ID Buku** (angka unik), **Judul Buku**, dan **Penulis Buku**.
+2. Masukkan **ID Buku** (unik), **Judul Buku**, dan **Penulis Buku**.
 
 3. Sistem otomatis menetapkan status buku menjadi **`Tersedia`**.
 
-4. Jika jumlah buku sudah mencapai batas maksimal (10 buku), sistem akan menampilkan peringatan rak penuh.
+4. Jika jumlah buku sudah mencapai batas maksimal (100 buku), sistem akan menampilkan peringatan rak penuh.
 
 ![Screenshot Tambah Buku](assets/ss-tambah-buku.png)
 
@@ -189,7 +185,7 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 ## Struktur Folder Repositori
 
 ```text
-├── main.c                  # Source code utama aplikasi Perpus 21
+├── SourceCode.c            # Source code utama aplikasi Perpus 21
 ├── README.md               # Dokumentasi & User Manual aplikasi
 ├── dokumen/
 │   └── algoritma-pseudocode-flowchart.pdf
