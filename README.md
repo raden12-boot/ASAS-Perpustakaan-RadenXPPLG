@@ -17,7 +17,7 @@ Aplikasi **Perpus 21** dirancang untuk mempermudah petugas maupun anggota perpus
 
 ### Fitur Utama:
 
-* **Tambah Data Buku (Menu 1):** Menyimpan data buku baru (ID Buku, Judul, Penulis) dengan kapasitas rak hingga 100 buku dan status awal otomatis **`Tersedia`**.
+* **Tambah Data Buku (Menu 1):** Menyimpan data buku baru (ID Buku, Judul, Penulis) dengan kapasitas rak 10 buku dan status awal otomatis **`Tersedia`**.
 
 * **Edit Data Buku (Menu 2):** Memperbarui informasi judul dan penulis buku berdasarkan ID Buku tanpa mengubah status peminjamannya.
 
@@ -37,7 +37,7 @@ Aplikasi **Perpus 21** dirancang untuk mempermudah petugas maupun anggota perpus
 
 Diagram berikut menggambarkan interaksi antara aktor (**Pengguna**) dengan seluruh fitur serta kondisi validasi (`<<include>>` dan `<<extend>>`) di dalam sistem **Perpus 21**:
 
-![Use Case Diagram Perpus 21](assets/use-case-diagram.png)
+![Use Case Diagram Perpus 21](UseCase.png)
 
 ### Ringkasan Aktor & Relasi:
 
@@ -118,9 +118,9 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 
 3. Sistem otomatis menetapkan status buku menjadi **`Tersedia`**.
 
-4. Jika jumlah buku sudah mencapai batas maksimal (100 buku), sistem akan menampilkan peringatan rak penuh.
+4. Jika jumlah buku sudah mencapai batas maksimal (10 buku), sistem akan menampilkan peringatan rak penuh.
 
-![Screenshot Tambah Buku](assets/ss-tambah-buku.png)
+![Screenshot Tambah Buku](kodeC-MenuSatu.png)
 
 ### C. Edit Buku (`Menu 2`)
 
@@ -132,7 +132,7 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 
 4. Jika ID tidak ditemukan, sistem menampilkan pesan kesalahan dan kembali ke menu utama.
 
-![Screenshot Edit Buku](assets/ss-edit-buku.png)
+![Screenshot Edit Buku](kodeC-MenuDua.png)
 
 ### D. Hapus Buku (`Menu 3`)
 
@@ -146,7 +146,7 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 
    * Jika berstatus **`Dipinjam`**, penghapusan ditolak dan muncul pesan peringatan.
 
-![Screenshot Hapus Buku](assets/ss-hapus-buku.png)
+![Screenshot Hapus Buku](kodeC-MenuTiga.png)
 
 ### E. Lihat Daftar Buku (`Menu 4`)
 
@@ -154,7 +154,7 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 
 2. Sistem menampilkan daftar seluruh buku beserta **ID Buku**, **Judul**, **Penulis**, dan **Status** (`Tersedia` atau `Dipinjam`).
 
-![Screenshot Lihat Daftar Buku](assets/ss-lihat-buku.png)
+![Screenshot Lihat Daftar Buku](kodeC-MenuEmpat.png)
 
 ### F. Pinjam Buku (`Menu 5`)
 
@@ -164,7 +164,7 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 
 3. Jika buku ditemukan dan berstatus **`Tersedia`**, statusnya berubah menjadi **`Dipinjam`**. Jika sedang dipinjam, sistem akan menolak peminjaman.
 
-![Screenshot Pinjam Buku](assets/ss-pinjam-buku.png)
+![Screenshot Pinjam Buku](kodeC-MenuLima.png)
 
 ### G. Kembalikan Buku (`Menu 6`)
 
@@ -174,12 +174,12 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 
 3. Jika buku ditemukan dan berstatus **`Dipinjam`**, statusnya kembali menjadi **`Tersedia`**.
 
-![Screenshot Kembalikan Buku](assets/ss-kembalikan-buku.png)
+![Screenshot Kembalikan Buku](kodeC-MenuEnam.pngg)
 
 ### H. Keluar Program (`Menu 0`)
 
 1. Pilih menu **`0`** pada menu utama untuk mengakhiri aplikasi.
-
+![Screenshot Kembalikan Buku](kodeC-MenuNol.png)
 ---
 
 ## Struktur Folder Repositori
