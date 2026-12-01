@@ -15,4 +15,4 @@ Sistem ini sangat direkomendasikan untuk para pembisnis baru yang mau jualan pod
 * `projekHitungHPP` : Kode program utama menggunakan bahasa Python.
 * `output-program.png` : Screenshot hasil menjalankan program aplikasi.
 ## Screenshot Output Program
-![Output Program C](uas.png)
+![Output Program C](FlowchartPerpusUAS.drawio.png)
