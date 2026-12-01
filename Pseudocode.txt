@@ -1,0 +1,167 @@
+STRUKTUR Buku:
+    id : string
+    judul : string
+    penulis : string
+    status : string   // "Tersedia" atau "Dipinjam"
+
+KONSTANTA MAX_BUKU = 100
+ARRAY daftarBuku[MAX_BUKU] bertipe Buku
+VARIABEL jumlahBuku = 0
+
+FUNGSI cariIndeksBuku(idTarget):
+    UNTUK i = 0 SAMPAI jumlahBuku - 1 LAKUKAN:
+        JIKA daftarBuku[i].id == idTarget MAKA:
+            KEMBALIKAN i
+        AKHIR JIKA
+    AKHIR UNTUK
+    KEMBALIKAN -1
+AKHIR FUNGSI
+
+PROSEDUR tambahBuku():
+    JIKA jumlahBuku >= MAX_BUKU MAKA:
+        TAMPILKAN "Rak buku penuh! Tidak bisa menambah data baru."
+        KEMBALI
+    AKHIR JIKA
+
+    INPUT idBaru, judulBaru, penulisBaru
+    daftarBuku[jumlahBuku].id = idBaru
+    daftarBuku[jumlahBuku].judul = judulBaru
+    daftarBuku[jumlahBuku].penulis = penulisBaru
+    daftarBuku[jumlahBuku].status = "Tersedia"
+    jumlahBuku = jumlahBuku + 1
+
+    TAMPILKAN "Data buku berhasil ditambahkan dengan status Tersedia."
+AKHIR PROSEDUR
+
+PROSEDUR editBuku():
+    JIKA jumlahBuku == 0 MAKA:
+        TAMPILKAN "Belum ada data buku yang tersimpan."
+        KEMBALI
+    AKHIR JIKA
+
+    INPUT idCari
+    indeks = cariIndeksBuku(idCari)
+
+    JIKA indeks == -1 MAKA:
+        TAMPILKAN "ID buku tidak ditemukan."
+        KEMBALI
+    AKHIR JIKA
+
+    INPUT judulBaru, penulisBaru
+    daftarBuku[indeks].judul = judulBaru
+    daftarBuku[indeks].penulis = penulisBaru
+    // Status buku tidak diubah langsung di menu edit
+
+    TAMPILKAN "Data buku berhasil diperbarui."
+AKHIR PROSEDUR
+
+PROSEDUR hapusBuku():
+    JIKA jumlahBuku == 0 MAKA:
+        TAMPILKAN "Belum ada data buku yang tersimpan."
+        KEMBALI
+    AKHIR JIKA
+
+    INPUT idCari
+    indeks = cariIndeksBuku(idCari)
+
+    JIKA indeks == -1 MAKA:
+        TAMPILKAN "ID buku tidak ditemukan."
+        KEMBALI
+    AKHIR JIKA
+
+    JIKA daftarBuku[indeks].status == "Dipinjam" MAKA:
+        TAMPILKAN "Peringatan: Buku sedang dipinjam dan tidak bisa dihapus."
+        KEMBALI
+    AKHIR JIKA
+
+    UNTUK i = indeks SAMPAI jumlahBuku - 2 LAKUKAN:
+        daftarBuku[i] = daftarBuku[i + 1]
+    AKHIR UNTUK
+    jumlahBuku = jumlahBuku - 1
+
+    TAMPILKAN "Data buku berhasil dihapus."
+AKHIR PROSEDUR
+
+PROSEDUR lihatDaftarBuku():
+    JIKA jumlahBuku == 0 MAKA:
+        TAMPILKAN "Data buku masih kosong."
+        KEMBALI
+    AKHIR JIKA
+
+    TAMPILKAN "=== DAFTAR BUKU PERPUS 21 ==="
+    UNTUK i = 0 SAMPAI jumlahBuku - 1 LAKUKAN:
+        TAMPILKAN daftarBuku[i].id, daftarBuku[i].judul, daftarBuku[i].penulis, daftarBuku[i].status
+    AKHIR UNTUK
+AKHIR PROSEDUR
+
+PROSEDUR pinjamBuku():
+    JIKA jumlahBuku == 0 MAKA:
+        TAMPILKAN "Belum ada data buku yang tersimpan."
+        KEMBALI
+    AKHIR JIKA
+
+    INPUT idCari
+    indeks = cariIndeksBuku(idCari)
+
+    JIKA indeks == -1 MAKA:
+        TAMPILKAN "ID buku tidak ditemukan."
+        KEMBALI
+    AKHIR JIKA
+
+    JIKA daftarBuku[indeks].status == "Dipinjam" MAKA:
+        TAMPILKAN "Buku sedang dipinjam dan tidak bisa dipinjam lagi."
+        KEMBALI
+    AKHIR JIKA
+
+    daftarBuku[indeks].status = "Dipinjam"
+    TAMPILKAN "Buku berhasil dipinjam. Status sekarang: Dipinjam."
+AKHIR PROSEDUR
+
+PROSEDUR kembalikanBuku():
+    JIKA jumlahBuku == 0 MAKA:
+        TAMPILKAN "Belum ada data buku yang tersimpan."
+        KEMBALI
+    AKHIR JIKA
+
+    INPUT idCari
+    indeks = cariIndeksBuku(idCari)
+
+    JIKA indeks == -1 MAKA:
+        TAMPILKAN "ID buku tidak ditemukan."
+        KEMBALI
+    AKHIR JIKA
+
+    JIKA daftarBuku[indeks].status == "Tersedia" MAKA:
+        TAMPILKAN "Buku tidak sedang dipinjam (status sudah Tersedia)."
+        KEMBALI
+    AKHIR JIKA
+
+    daftarBuku[indeks].status = "Tersedia"
+    TAMPILKAN "Buku berhasil dikembalikan. Status sekarang: Tersedia."
+AKHIR PROSEDUR
+
+ALGORITMA UTAMA:
+    VARIABEL pilihan : integer
+
+    ULANGI:
+        TAMPILKAN "1. Tambah Buku"
+        TAMPILKAN "2. Edit Data Buku"
+        TAMPILKAN "3. Hapus Buku"
+        TAMPILKAN "4. Lihat Daftar Buku"
+        TAMPILKAN "5. Pinjam Buku"
+        TAMPILKAN "6. Kembalikan Buku"
+        TAMPILKAN "0. Keluar Aplikasi"
+        INPUT pilihan
+
+        PILIH pilihan:
+            KASUS 1: PANGGIL tambahBuku()
+            KASUS 2: PANGGIL editBuku()
+            KASUS 3: PANGGIL hapusBuku()
+            KASUS 4: PANGGIL lihatDaftarBuku()
+            KASUS 5: PANGGIL pinjamBuku()
+            KASUS 6: PANGGIL kembalikanBuku()
+            KASUS 0: TAMPILKAN "Keluar dari aplikasi Perpus 21."
+            BAWAAN: TAMPILKAN "Pilihan tidak valid."
+        AKHIR PILIH
+    SELAMA pilihan != 0
+AKHIR ALGORITMA
