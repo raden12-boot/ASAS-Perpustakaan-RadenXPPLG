@@ -1,4 +1,4 @@
-<img width="1068" height="750" alt="image" src="https://github.com/user-attachments/assets/71209c54-59f9-4749-9c33-9c48dfac643f" /># 📚 Perpus 21 — Aplikasi Manajemen Perpustakaan 21
+<img width="1068" height="750" alt="image" src="/" /># 📚 Perpus 21 — Aplikasi Manajemen Perpustakaan 21
 
 > **Projek ASAS (Asesmen Sumatif Akhir Semester) Ganjil** — Konsentrasi Keahlian Rekayasa Perangkat Lunak (Fase E PPLG)
 
