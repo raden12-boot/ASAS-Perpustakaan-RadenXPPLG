@@ -1,4 +1,4 @@
-![Banner Perpustakaan 21](banner-PERPUSTAKAAN-21.png)
+![Banner Perpus 21](banner-PERPUSTAKAAN-21.png)
 
 # 📚 Perpus 21 — Aplikasi Manajemen Perpustakaan 21
 
@@ -21,11 +21,17 @@ Aplikasi **Perpus 21** dirancang untuk mempermudah petugas maupun anggota perpus
 ### Fitur Utama:
 
 - **Tambah Data Buku (Menu 1):** Menyimpan data buku baru (ID Buku, Judul, Penulis) dengan kapasitas rak 10 buku dan status awal otomatis **`Tersedia`**.
+
 - **Edit Data Buku (Menu 2):** Memperbarui informasi judul dan penulis buku berdasarkan ID Buku tanpa mengubah status peminjamannya.
+
 - **Hapus Data Buku (Menu 3):** Menghapus data buku dari daftar dengan validasi agar buku yang berstatus **`Dipinjam`** tidak dapat dihapus sebelum dikembalikan.
+
 - **Lihat Daftar Buku (Menu 4):** Menampilkan seluruh koleksi buku yang tersimpan beserta status ketersediaannya secara real-time.
+
 - **Pinjam Buku (Menu 5):** Mencatat peminjaman buku berstatus **`Tersedia`** dan otomatis mengubah statusnya menjadi **`Dipinjam`**.
+
 - **Kembalikan Buku (Menu 6):** Memproses pengembalian buku berstatus **`Dipinjam`** dan mengembalikan statusnya menjadi **`Tersedia`**.
+
 - **Keluar Aplikasi (Menu 0):** Mengakhiri sesi dan menutup program dengan aman.
 
 ---
@@ -39,12 +45,22 @@ Diagram berikut menggambarkan interaksi antara aktor (**Pengguna**) dengan selur
 ### Ringkasan Aktor & Relasi:
 
 - **Aktor:** Pengguna (Petugas / Anggota).
+
 - **Relasi `<<include>>`:** Proses pencarian buku berdasarkan ID serta validasi status buku sebelum eksekusi fitur tertentu.
+
 - **Relasi `<<extend>>`:** Penanganan kondisi khusus seperti kapasitas rak penuh, data kosong, ID tidak ditemukan, buku sedang dipinjam, atau pilihan menu tidak valid.
 
 ---
 
-## 3. Rancangan UI (Mockup Figma)
+## 3. Flowchart Alur Program
+
+Diagram alir (*flowchart*) berikut menjelaskan logika eksekusi program mulai dari pemilihan menu utama (`switch-case`), proses validasi kapasitas serta status buku, hingga perulangan kembali ke menu sampai pengguna memilih keluar (`Menu 0`):
+
+![Flowchart Perpus 21](FlowchartPerpusUAS.drawio.png)
+
+---
+
+## 4. Rancangan UI (Mockup Figma)
 
 Berikut adalah rancangan antarmuka (*mockup*) yang dibuat menggunakan **Figma** untuk setiap tampilan layar aplikasi **Perpus 21**:
 
@@ -60,11 +76,12 @@ Berikut adalah rancangan antarmuka (*mockup*) yang dibuat menggunakan **Figma** 
 
 ---
 
-## 4. Cara Menjalankan Aplikasi
+## 5. Cara Menjalankan Aplikasi
 
 ### Prasyarat
 
 - Compiler bahasa C (**GCC / MinGW**).
+
 - Terminal / Command Prompt / IDE (seperti Visual Studio Code atau Code::Blocks).
 
 ### Langkah Kompilasi & Eksekusi
@@ -98,7 +115,7 @@ Berikut adalah rancangan antarmuka (*mockup*) yang dibuat menggunakan **Figma** 
 
 ---
 
-## 5. Cara Menggunakan Setiap Fitur (Screenshot Program)
+## 6. Cara Menggunakan Setiap Fitur (Screenshot Program)
 
 ### A. Menu Utama
 
@@ -109,8 +126,11 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 ### B. Tambah Buku (`Menu 1`)
 
 1. Pilih menu **`1`** pada menu utama.
+
 2. Masukkan **ID Buku** (unik), **Judul Buku**, dan **Penulis Buku**.
+
 3. Sistem otomatis menetapkan status buku menjadi **`Tersedia`**.
+
 4. Jika jumlah buku sudah mencapai batas maksimal (10 buku), sistem akan menampilkan peringatan rak penuh.
 
 ![Screenshot Tambah Buku](kodeC-MenuSatu.png)
@@ -118,8 +138,11 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 ### C. Edit Buku (`Menu 2`)
 
 1. Pilih menu **`2`** pada menu utama.
+
 2. Masukkan **ID Buku** yang ingin diubah.
+
 3. Jika ID ditemukan, masukkan **Judul Buku Baru** dan **Penulis Buku Baru** (status peminjaman tetap dipertahankan).
+
 4. Jika ID tidak ditemukan, sistem menampilkan pesan kesalahan dan kembali ke menu utama.
 
 ![Screenshot Edit Buku](kodeC-MenuDua.png)
@@ -127,9 +150,13 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 ### D. Hapus Buku (`Menu 3`)
 
 1. Pilih menu **`3`** pada menu utama.
+
 2. Masukkan **ID Buku** yang ingin dihapus.
+
 3. Sistem memeriksa ketersediaan dan status buku:
+
    - Jika berstatus **`Tersedia`**, data dihapus dan urutan daftar buku otomatis dirapikan.
+
    - Jika berstatus **`Dipinjam`**, penghapusan ditolak dan muncul pesan peringatan.
 
 ![Screenshot Hapus Buku](kodeC-MenuTiga.png)
@@ -137,6 +164,7 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 ### E. Lihat Daftar Buku (`Menu 4`)
 
 1. Pilih menu **`4`** pada menu utama.
+
 2. Sistem menampilkan daftar seluruh buku beserta **ID Buku**, **Judul**, **Penulis**, dan **Status** (`Tersedia` atau `Dipinjam`).
 
 ![Screenshot Lihat Daftar Buku](kodeC-MenuEmpat.png)
@@ -144,7 +172,9 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 ### F. Pinjam Buku (`Menu 5`)
 
 1. Pilih menu **`5`** pada menu utama.
+
 2. Masukkan **ID Buku** yang ingin dipinjam.
+
 3. Jika buku ditemukan dan berstatus **`Tersedia`**, statusnya berubah menjadi **`Dipinjam`**. Jika sedang dipinjam, sistem akan menolak peminjaman.
 
 ![Screenshot Pinjam Buku](kodeC-MenuLima.png)
@@ -152,7 +182,9 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 ### G. Kembalikan Buku (`Menu 6`)
 
 1. Pilih menu **`6`** pada menu utama.
+
 2. Masukkan **ID Buku** yang akan dikembalikan.
+
 3. Jika buku ditemukan dan berstatus **`Dipinjam`**, statusnya kembali menjadi **`Tersedia`**.
 
 ![Screenshot Kembalikan Buku](kodeC-MenuEnam.png)
