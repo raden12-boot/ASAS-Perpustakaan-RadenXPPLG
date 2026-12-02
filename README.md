@@ -1,4 +1,4 @@
-# 📚 Perpus 21 — Aplikasi Manajemen Perpustakaan 21
+<img width="1068" height="750" alt="image" src="https://github.com/user-attachments/assets/71209c54-59f9-4749-9c33-9c48dfac643f" /># 📚 Perpus 21 — Aplikasi Manajemen Perpustakaan 21
 
 > **Projek ASAS (Asesmen Sumatif Akhir Semester) Ganjil** — Konsentrasi Keahlian Rekayasa Perangkat Lunak (Fase E PPLG)
 
@@ -108,7 +108,7 @@ Berikut adalah rancangan antarmuka (*mockup*) untuk setiap tampilan layar aplika
 
 Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angka menu (`0`–`6`) lalu tekan **Enter**.
 
-![Screenshot Menu Utama](assets/ss-menu-utama.png)
+![Screenshot Menu Utama](Figma-MenuUtama.png)
 
 ### B. Tambah Buku (`Menu 1`)
 
@@ -120,7 +120,7 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 
 4. Jika jumlah buku sudah mencapai batas maksimal (10 buku), sistem akan menampilkan peringatan rak penuh.
 
-![Screenshot Tambah Buku](kodeC-MenuSatu.png)
+![Screenshot Tambah Buku](Figma-TambahBuku.png)
 
 ### C. Edit Buku (`Menu 2`)
 
@@ -132,7 +132,7 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 
 4. Jika ID tidak ditemukan, sistem menampilkan pesan kesalahan dan kembali ke menu utama.
 
-![Screenshot Edit Buku](kodeC-MenuDua.png)
+![Screenshot Edit Buku](Figma-EditBuku.png)
 
 ### D. Hapus Buku (`Menu 3`)
 
@@ -146,7 +146,7 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 
    * Jika berstatus **`Dipinjam`**, penghapusan ditolak dan muncul pesan peringatan.
 
-![Screenshot Hapus Buku](kodeC-MenuTiga.png)
+![Screenshot Hapus Buku](Figma-HapusBuku.png)
 
 ### E. Lihat Daftar Buku (`Menu 4`)
 
@@ -164,7 +164,7 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 
 3. Jika buku ditemukan dan berstatus **`Tersedia`**, statusnya berubah menjadi **`Dipinjam`**. Jika sedang dipinjam, sistem akan menolak peminjaman.
 
-![Screenshot Pinjam Buku](kodeC-MenuLima.png)
+![Screenshot Pinjam Buku](Figma-PinjamBuku.png)
 
 ### G. Kembalikan Buku (`Menu 6`)
 
@@ -174,7 +174,7 @@ Saat aplikasi dijalankan, sistem menampilkan 7 pilihan menu utama. Masukkan angk
 
 3. Jika buku ditemukan dan berstatus **`Dipinjam`**, statusnya kembali menjadi **`Tersedia`**.
 
-![Screenshot Kembalikan Buku](kodeC-MenuEnam.png)
+![Screenshot Kembalikan Buku](Figma-KembalikanBuku.png)
 
 ### H. Keluar Program (`Menu 0`)
 
