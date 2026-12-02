@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-struct perpus {
+typedef struct perpus {
     int idbuku;
     char judul[50];
     char penulis[50];
@@ -9,13 +9,13 @@ struct perpus {
 };
 
 int main() {
-    struct perpus buku[10];
+    struct perpus buku[11];
     int jumlahbuku = 0;
     int pilihan, cariIDbuku;
-    int idx, geser, ketemu;
+    int idx, hapus, ketemu;
 
     do {
-        printf("\n=== Selamat datang di perpus 21 ===\n");
+        printf("\n=== Selamat datang di Perpus 21 ===\n");
         printf("--- Silahkan Pilih 1 menu ---\n");
         printf("1. Tambah buku\n");
         printf("2. Edit Buku\n");
@@ -31,7 +31,7 @@ int main() {
 ///////////////////////
             case 1:
                 // TAMBAH BUKU
-                if (jumlahbuku < 10) {
+                if (jumlahbuku < 11) {
                     printf("Masukan ID Buku     : ");
                     scanf("%d", &buku[jumlahbuku].idbuku);
                     printf("Masukan Judul Buku  : ");
@@ -58,6 +58,8 @@ int main() {
                         scanf(" %49[^\n]", buku[idx].penulis);
                         printf("Buku berhasil di edit!\n");
                         break;
+                    }else {
+                        printf("ID Buku tidak ditemukan!\n");
                     }
                 }
                 break;
@@ -68,12 +70,14 @@ int main() {
                 scanf("%d", &cariIDbuku);
                 for (idx = 0; idx < jumlahbuku; idx++) {
                     if (buku[idx].idbuku == cariIDbuku) {
-                        for (geser = idx; geser < jumlahbuku - 1; geser++) {
-                            buku[geser] = buku[geser + 1];
+                        for (hapus = idx; hapus < jumlahbuku - 1; hapus++) {
+                            buku[hapus] = buku[hapus + 1];
                         }
                         jumlahbuku--;
                         printf("Buku berhasil di hapus!\n");
                         break;
+                    }else {
+                        printf("ID Buku tidak ditemukan!\n");
                     }
                 }
                 break;
@@ -104,6 +108,8 @@ int main() {
                             printf("Buku sedang dipinjam!\n");
                         }
                         break;
+                    }else {
+                        printf("ID Buku tidak ditemukan!\n");
                     }
                 }
                 break;
@@ -127,6 +133,10 @@ int main() {
                             printf("Buku tidak sedang dipinjam!\n");
                         }
                         break;
+                    }
+                    else
+                    {
+                        printf("ID buku tidak ditemukan!\n");
                     }
                 }
                 if (ketemu == 0)
