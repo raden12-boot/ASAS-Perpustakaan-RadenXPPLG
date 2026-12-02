@@ -1,56 +1,107 @@
 Algoritma Aplikasi Perpus 21
-1. Struktur Data & Inisialisasi
-Definisikan struktur data Buku yang memuat atribut id, judul, penulis, dan status (bernilai "Tersedia" atau "Dipinjam").
-Tetapkan kapasitas maksimum penyimpanan data buku MA_BUKU, sediakan array daftarBuku bertipe Buku, dan inisialisasi penghitung jumlahBuku = 0.
+1. Algoritma Persiapan Awal (Inisialisasi Data)
+Mulai.
+Siapkan tempat penyimpanan daftar buku dengan batas kapasitas maksimal tertentu.
+Setiap catatan buku memiliki keterangan berupa kode identitas buku, judul buku, nama penulis, dan status ketersediaan (bernilai Tersedia atau Dipinjam).
+Atur jumlah buku yang tersimpan saat awal program berjalan menjadi nol (kosong).
+Selesai.
 
-2. Algoritma Pencarian Indeks Buku (cariIndeksBuku)
-Proses idTarget yang dicari.
-Lakukan penelusuran indeks i dari 0 hingga jumlahBuku - 1.
-Jika daftarBuku[i].id sama dengan idTarget, kembalikan nilai indeks i dan hentikan pencarian.
-Jika hingga akhir perulangan tidak ada yang cocok, kembalikan nilai -1.
+2. Algoritma Pencarian Data Buku
+Mulai.
+Terima kode identitas buku yang ingin dicari.
+Periksa satu per satu catatan buku dari urutan pertama hingga urutan terakhir yang tersimpan.
+Jika ditemukan buku dengan kode identitas yang sama dengan yang dicari, catat posisi buku tersebut dan hentikan pencarian.
+Jika seluruh daftar sudah diperiksa dan tidak ada yang cocok, tandai bahwa buku tidak ditemukan.
+Selesai.
 
-3. Algoritma Tambah Data Buku (tambahBuku)
-Periksa apakah jumlahBuku >= MAX_BUKU. Jika ya, tampilkan pesan bahwa kapasitas penuh lalu hentikan proses.
-Baca masukan idBaru, judulBaru, dan penulisBaru dari pengguna.
-Simpan data tersebut ke elemen daftarBuku[jumlahBuku], lalu tetapkan nilai awal status = "Tersedia".
-Tambahkan nilai jumlahBuku sebanyak 1 dan tampilkan konfirmasi bahwa buku berhasil ditambahkan.
+3. Algoritma Tambah Data Buku
+Mulai.
+Periksa apakah jumlah buku yang tersimpan sudah mencapai batas kapasitas maksimal.
+Jika sudah penuh, tampilkan pemberitahuan bahwa rak buku penuh, lalu lanjutkan ke langkah selesai.
+Minta pengguna memasukkan kode identitas buku, judul buku, dan nama penulis.
+Pastikan kode identitas buku tidak kosong dan belum pernah dipakai oleh buku lain.
+Jika kosong atau sudah terdaftar, tampilkan pesan peringatan, lalu lanjutkan ke langkah selesai.
+Simpan data buku baru tersebut ke dalam daftar dan atur status awalnya secara otomatis menjadi Tersedia.
+Tambahkan hitungan total buku yang tersimpan sebanyak satu.
+Tampilkan pesan konfirmasi bahwa data buku berhasil ditambahkan.
+Selesai.
 
-4. Algoritma Edit Data Buku (editBuku)
-Periksa apakah jumlahBuku == 0. Jika kosong, tampilkan pesan data belum tersedia lalu hentikan proses.
-Baca idCari lalu panggil cariIndeksBuku(idCari) untuk memperoleh indeks.
-Jika indeks == -1, tampilkan pesan ID tidak ditemukan lalu hentikan proses.
-Jika ditemukan, baca judulBaru dan penulisBaru, perbarui field judul dan penulis pada daftarBuku[indeks] tanpa mengubah status, lalu tampilkan konfirmasi pembaruan.
+4. Algoritma Ubah (Edit) Data Buku
+Mulai.
+Periksa apakah daftar buku masih kosong.
+Jika masih kosong, tampilkan pemberitahuan bahwa belum ada data buku, lalu lanjutkan ke langkah selesai.
+Minta pengguna memasukkan kode identitas buku yang ingin diubah.
+Jalankan langkah pencarian data buku berdasarkan kode identitas tersebut.
+Jika buku tidak ditemukan, tampilkan pesan bahwa kode identitas buku tidak ditemukan, lalu lanjutkan ke langkah selesai.
+Jika buku ditemukan, tampilkan data buku yang lama, lalu minta pengguna memasukkan judul buku baru dan nama penulis baru.
+Perbarui judul dan nama penulis buku tersebut tanpa mengubah status peminjamannya.
+Tampilkan pesan konfirmasi bahwa data buku berhasil diperbarui.
+Selesai.
 
-5. Algoritma Hapus Data Buku (hapusBuku)
-Periksa apakah jumlahBuku == 0. Jika kosong, tampilkan pesan data belum tersedia lalu hentikan proses.
-Baca idCari lalu panggil cariIndeksBuku(idCari) untuk memperoleh indeks.
-Jika indeks == -1, tampilkan pesan ID tidak ditemukan lalu hentikan proses.
-Periksa daftarBuku[indeks].status. Jika bernilai "Dipinjam", tampilkan peringatan bahwa buku sedang dipinjam sehingga tidak boleh dihapus, lalu batalkan penghapusan.
-Jika statusnya "Tersedia", geser elemen array mulai dari i = indeks sampai jumlahBuku - 2 dengan daftarBuku[i] = daftarBuku[i + 1].
-Kurangi jumlahBuku sebanyak 1 dan tampilkan konfirmasi bahwa data buku berhasil dihapus.
+5. Algoritma Hapus Data Buku
+Mulai.
 
-6. Algoritma Lihat Daftar Buku (lihatDaftarBuku)
-Periksa apakah jumlahBuku == 0. Jika kosong, tampilkan pesan bahwa data buku masih kosong lalu hentikan proses.
-Tampilkan header daftar buku.
-Lakukan perulangan i dari 0 hingga jumlahBuku - 1 untuk menampilkan id, judul, penulis, dan status tiap buku.
+Periksa apakah daftar buku masih kosong.
+Jika masih kosong, tampilkan pemberitahuan bahwa belum ada data buku, lalu lanjutkan ke langkah selesai.
+Minta pengguna memasukkan kode identitas buku yang ingin dihapus.
+Jalankan langkah pencarian data buku berdasarkan kode identitas tersebut.
+Jika buku tidak ditemukan, tampilkan pesan bahwa kode identitas buku tidak ditemukan, lalu lanjutkan ke langkah selesai.
+Periksa status ketersediaan buku yang ditemukan tersebut:
+Jika statusnya sedang Dipinjam, tampilkan peringatan bahwa buku sedang dipinjam sehingga tidak boleh dihapus, lalu lanjutkan ke langkah selesai.
+Jika statusnya Tersedia, hapus catatan buku tersebut dari daftar dan rapikan urutan buku setelahnya agar tidak ada ruang kosong di tengah daftar.
+Kurangi hitungan total buku yang tersimpan sebanyak satu.
+Tampilkan pesan konfirmasi bahwa data buku berhasil dihapus.
+Selesai.
 
-7. Algoritma Pinjam Buku (pinjamBuku)
-Periksa apakah jumlahBuku == 0. Jika kosong, tampilkan pesan data belum tersedia lalu hentikan proses.
-Baca idCari lalu panggil cariIndeksBuku(idCari) untuk memperoleh indeks.
-Jika indeks == -1, tampilkan pesan ID tidak ditemukan lalu hentikan proses.
-Periksa daftarBuku[indeks].status. Jika sudah "Dipinjam", tampilkan pesan bahwa buku sedang dipinjam dan tidak bisa dipinjam lagi.
-Jika berstatus "Tersedia", ubah daftarBuku[indeks].status = "Dipinjam" lalu tampilkan konfirmasi peminjaman.
+6. Algoritma Lihat Daftar Buku
+Mulai.
+Periksa apakah daftar buku masih kosong.
+Jika masih kosong, tampilkan pemberitahuan bahwa data buku masih kosong, lalu lanjutkan ke langkah selesai.
+Tampilkan judul tabel daftar buku.
+Tampilkan seluruh catatan buku yang tersimpan mulai dari urutan pertama hingga terakhir beserta kode identitas, judul, penulis, dan status ketersediaannya.
+Tampilkan total keseluruhan buku yang tersimpan.
 
-8. Algoritma Kembalikan Buku (kembalikanBuku)
-Periksa apakah jumlahBuku == 0. Jika kosong, tampilkan pesan data belum tersedia lalu hentikan proses.
-Baca idCari lalu panggil cariIndeksBuku(idCari) untuk memperoleh indeks.
-Jika indeks == -1, tampilkan pesan ID tidak ditemukan lalu hentikan proses.
-Periksa daftarBuku[indeks].status. Jika bernilai "Tersedia", tampilkan pesan bahwa buku tidak sedang dipinjam.
-Jika berstatus "Dipinjam", ubah daftarBuku[indeks].status = "Tersedia" lalu tampilkan konfirmasi pengembalian.
+Selesai.
 
-9. Algoritma Program Utama (main)
-Mulai program dan siapkan variabel pilihan.
-Ulangi langkah berikut selama pilihan != 0:
-Tampilkan menu utama (1 Tambah, 2 Edit, 3 Hapus, 4 Lihat, 5 Pinjam, 6 Kembalikan, 0 Keluar) dan baca pilihan.
-Jalankan modul sesuai nilai pilihan (1–6), tampilkan pesan keluar jika pilihan == 0, atau tampilkan pesan pilihan tidak valid jika di luar rentang tersebut.
-Akhiri program setelah keluar dari perulangan.
+7. Algoritma Pinjam Buku
+Mulai.
+Periksa apakah daftar buku masih kosong.
+Jika masih kosong, tampilkan pemberitahuan bahwa belum ada data buku, lalu lanjutkan ke langkah selesai.
+Minta pengguna memasukkan kode identitas buku yang akan dipinjam.
+Jalankan langkah pencarian data buku berdasarkan kode identitas tersebut.
+Jika buku tidak ditemukan, tampilkan pesan bahwa kode identitas buku tidak ditemukan, lalu lanjutkan ke langkah selesai.
+Periksa status ketersediaan buku tersebut:
+Jika statusnya sudah Dipinjam, tampilkan pemberitahuan bahwa buku sedang dipinjam dan tidak dapat dipinjam lagi, lalu lanjutkan ke langkah selesai.
+Jika statusnya Tersedia, ubah status buku tersebut menjadi Dipinjam.
+Tampilkan pesan konfirmasi bahwa buku berhasil dipinjam.
+Selesai.
+
+8. Algoritma Kembalikan Buku
+Mulai.
+Periksa apakah daftar buku masih kosong.
+Jika masih kosong, tampilkan pemberitahuan bahwa belum ada data buku, lalu lanjutkan ke langkah selesai.
+Minta pengguna memasukkan kode identitas buku yang akan dikembalikan.
+Jalakan langkah pencarian data buku berdasarkan kode identitas tersebut.
+Jika buku tidak ditemukan, tampilkan pesan bahwa kode identitas buku tidak ditemukan, lalu lanjutkan ke langkah selesai.
+Periksa status ketersediaan buku tersebut:
+Jika statusnya masih Tersedia, tampilkan pemberitahuan bahwa buku tersebut tidak sedang dipinjam, lalu lanjutkan ke langkah selesai.
+Jika statusnya Dipinjam, ubah status buku tersebut kembali menjadi Tersedia.
+Tampilkan pesan konfirmasi bahwa buku berhasil dikembalikan.
+Selesai.
+
+9. Algoritma Program Utama (Alur Menu)
+Mulai.
+Lakukan persiapan awal data buku (kapasitas penyimpanan dan jumlah awal nol).
+Tampilkan daftar menu utama kepada pengguna yang berisi pilihan: Tambah Buku, Edit Data Buku, Hapus Buku, Lihat Daftar Buku, Pinjam Buku, Kembalikan Buku, dan Keluar Aplikasi.
+Baca pilihan menu yang dimasukkan oleh pengguna.
+Jalankan proses sesuai pilihan pengguna:
+Jika memilih menu Tambah Buku, jalankan algoritma tambah data buku.
+Jika memilih menu Edit Data Buku, jalankan algoritma ubah data buku.
+Jika memilih menu Hapus Buku, jalankan algoritma hapus data buku.
+Jika memilih menu Lihat Daftar Buku, jalankan algoritma lihat daftar buku.
+Jika memilih menu Pinjam Buku, jalankan algoritma pinjam buku.
+Jika memilih menu Kembalikan Buku, jalankan algoritma kembalikan buku.
+Jika memilih menu Keluar Aplikasi, tampilkan pesan terima kasih dan hentikan perulangan menu.
+Jika memasukkan pilihan di luar daftar menu, tampilkan pesan bahwa pilihan tidak valid.
+Ulangi kembali dari langkah menampilkan menu utama selama pengguna belum memilih menu Keluar Aplikasi.
+Selesai.
