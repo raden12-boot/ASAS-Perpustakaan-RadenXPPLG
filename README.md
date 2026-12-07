@@ -11,7 +11,7 @@
 - **Kelas:** X PPLG
 - **No. Absen:** 27
 - **Repositori GitHub:** [https://github.com/raden12-boot/ASAS-Perpustakaan-RadenXPPLG](https://github.com/raden12-boot/ASAS-Perpustakaan-RadenXPPLG)
-- **Figma UI:** [TAMPILAN UI INTERACTIONS]([https://www.figma.com/proto/iUWtsYxuKeKHN3hEARd4Rk/PERPUS-UAS?node-id=54-51&p=f&t=WRgUfG70dsh5eYNs-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2](https://www.figma.com/proto/iUWtsYxuKeKHN3hEARd4Rk/PERPUS-UAS?node-id=11-8&starting-point-node-id=1%3A2&scaling=scale-down&content-scaling=fixed))
+- **Figma UI:** [TAMPILAN UI INTERACTIONS](https://www.figma.com/proto/iUWtsYxuKeKHN3hEARd4Rk/PERPUS-UAS?node-id=54-51&p=f&t=WRgUfG70dsh5eYNs-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2)
 
 ---
 
